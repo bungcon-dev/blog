@@ -1,0 +1,98 @@
+# Sumin Blog React
+
+React frontend for Sumin's personal blog.
+
+## Stack
+
+- React 18
+- Vite
+- Plain CSS
+
+## Requirements
+
+- Node.js 18 or newer
+- npm
+
+## Getting Started
+
+Install dependencies:
+
+```bash
+npm install
+```
+
+Start the local development server:
+
+```bash
+npm run dev
+```
+
+Vite runs on:
+
+```text
+http://127.0.0.1:5173
+```
+
+## Scripts
+
+```bash
+npm run dev
+npm run build
+npm run preview
+```
+
+## Project Structure
+
+```text
+.
+├── public/
+│   └── main-me.webp
+├── src/
+│   ├── main.jsx
+│   └── styles.css
+├── index.html
+├── package.json
+└── package-lock.json
+```
+
+## Backend
+
+The Java Spring Boot backend is managed as a separate project outside this frontend repository:
+
+```text
+/Users/smyu/Documents/Codex/sumin-blog-java
+```
+
+Planned API integration:
+
+```text
+GET /api/posts?locale=ko
+GET /api/posts/{slug}?locale=ja
+GET /api/categories?locale=ko
+GET /api/projects?locale=ko
+GET /api/works?locale=ja
+```
+
+Post detail content is returned as Markdown from the backend. The frontend should render it with a Markdown renderer when the post detail page is added.
+
+## Internationalization
+
+The site needs Korean and Japanese support.
+
+- UI labels can be handled in the frontend.
+- Posts, categories, projects, and works should be loaded from the backend by `locale`.
+- Supported locales are `ko` and `ja`.
+
+## Build
+
+Create a production build:
+
+```bash
+npm run build
+```
+
+Preview the production build:
+
+```bash
+npm run preview
+```
