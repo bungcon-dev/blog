@@ -48,7 +48,14 @@ npm run preview
 ├── public/
 │   └── main-me.webp
 ├── src/
+│   ├── api/
+│   ├── components/
+│   ├── data/
+│   ├── pages/
+│   ├── App.jsx
+│   ├── hooks.js
 │   ├── main.jsx
+│   ├── navigation.js
 │   └── styles.css
 ├── index.html
 ├── package.json
@@ -60,7 +67,7 @@ npm run preview
 The Java Spring Boot backend is managed as a separate project outside this frontend repository:
 
 ```text
-/Users/smyu/Documents/Codex/sumin-blog-java
+/Users/smyu/Documents/Codex/2026-05-13/sumin-blog-java
 ```
 
 Planned API integration:
@@ -73,7 +80,19 @@ GET /api/projects?locale=ko
 GET /api/works?locale=ja
 ```
 
-Post detail content is returned as Markdown from the backend. The frontend should render it with a Markdown renderer when the post detail page is added.
+Post detail content is returned as Markdown from the backend and rendered with `react-markdown`.
+
+The frontend calls the backend at `http://localhost:8080` by default. Override it with:
+
+```bash
+VITE_API_BASE_URL=http://localhost:8080 npm run dev
+```
+
+Post detail pages are available at:
+
+```text
+/post/:slug
+```
 
 ## Internationalization
 
