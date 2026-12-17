@@ -114,7 +114,7 @@ npm run preview
 
 ## GitHub Pages
 
-[Public blog](https://bungcon-dev.github.io/blog/) uses bundled content by default. To enable live read-only content, set the repository Actions variable `PAGES_API_ORIGIN` to the public API's exact `https://<name>.trycloudflare.com` origin (lowercase letters, digits, and hyphens; no trailing slash, path, port, or credentials), then rebuild Pages. The public API must allow CORS from `https://bungcon-dev.github.io`. Requests are anonymous GETs, do not follow redirects, and time out after four seconds. Missing or invalid settings, failed requests, and unusable responses fall back to bundled content. Bundled post URLs can always be opened directly; posts discovered only from the live API do not have a generated Pages deep-link file.
+[Public blog](https://bungcon-dev.github.io/blog/) uses bundled content by default. To enable live read-only content, set the repository Actions variable `PAGES_LIVE_API_ORIGIN` to the public API's exact `https://<name>.trycloudflare.com` origin (lowercase letters, digits, and hyphens; no trailing slash, path, port, or credentials), then rebuild Pages. The public API must allow CORS from `https://bungcon-dev.github.io`. Requests are anonymous GETs, do not follow redirects, and time out after four seconds. Missing or invalid settings, failed requests, and unusable responses fall back to bundled content. Bundled post URLs can always be opened directly; posts discovered only from the live API do not have a generated Pages deep-link file.
 
 The ordinary development and backend-connected builds are unchanged. To build and verify Pages locally:
 
