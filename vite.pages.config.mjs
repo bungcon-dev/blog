@@ -2,8 +2,10 @@ import { copyFile, mkdir, readFile } from 'node:fs/promises';
 import { resolve } from 'node:path';
 import react from '@vitejs/plugin-react';
 import { defineConfig } from 'vite';
+import { pagesApiOrigin, pagesCsp } from './scripts/pages-policy.mjs';
 
 const base = '/blog/';
+const apiOrigin = pagesApiOrigin(process.env.VITE_PAGES_API_ORIGIN);
 const publicPath = `path => ${JSON.stringify(base.slice(0, -1))} + path`;
 const relativePath = `path => path.startsWith(${JSON.stringify(base)}) ? path.slice(${base.length - 1}) : path`;
 
@@ -37,14 +39,21 @@ const pagesAdapter = {
       const offline = `export const API_BASE_URL = '';\nexport async function fetchJson() { throw new Error('The public site uses bundled posts only.'); }\n\n`;
       const start = source.indexOf('export function normalizePost(');
       if (start < 0) throw new Error('Update the Pages API adapter');
-      return offline + source.slice(start);
+      const client = apiOrigin
+        ? `import { createPagesFetcher } from './pagesContentApi.mjs';
+export const API_BASE_URL = ${JSON.stringify(apiOrigin)};
+export const fetchJson = createPagesFetcher(API_BASE_URL);
+
+`
+        : offline;
+      return client + source.slice(start);
     }
   },
   transformIndexHtml: {
     enforce: 'pre',
     transform: () => [{tag: 'meta', attrs: {
       'http-equiv': 'Content-Security-Policy',
-      content: "default-src 'none'; script-src 'self'; style-src 'self' 'unsafe-inline'; img-src 'self' data:; connect-src 'none'; base-uri 'none'; form-action 'none'; object-src 'none'",
+      content: pagesCsp(apiOrigin),
     }, injectTo: 'head-prepend'}],
   },
   async closeBundle() {
@@ -62,5 +71,6 @@ const pagesAdapter = {
 export default defineConfig({
   base,
   publicDir: false, // Do not copy unused profile assets or other public/ files into the deployment.
+  build: { modulePreload: { polyfill: false } }, // No extra polyfill fetch in the Pages bundle.
   plugins: [pagesAdapter, react()],
 });
