@@ -64,11 +64,7 @@ npm run preview
 
 ## Backend
 
-The Java Spring Boot backend is managed as a separate project outside this frontend repository:
-
-```text
-/Users/smyu/Documents/Codex/2026-05-13/sumin-blog-java
-```
+The Java Spring Boot backend is maintained separately in `bungcon-dev/blog-backend`.
 
 Planned API integration:
 
@@ -115,3 +111,7 @@ Preview the production build:
 ```bash
 npm run preview
 ```
+
+## GitHub Pages
+
+[Public blog](https://bungcon-dev.github.io/blog/) uses the bundled sample posts only. It does not connect to a backend or publish database content. The ordinary development and backend-connected builds are unchanged. To verify the public build locally, run `npm run build -- --config vite.pages.config.mjs`.
